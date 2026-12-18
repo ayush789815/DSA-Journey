@@ -83,26 +83,64 @@ function isPalindrome(str) {
 
 function isPalindromeNumber(num) {
     if (num < 0) return false;
-    if (num === 0) return true;
-    let left = 0
-    let right = Math.floor(Math.log10(num));
-    while (left <= right) {
-        let leftDigit = Math.floor(num / Math.pow(10, left)) % 10
-        let rightDigit = Math.floor(num / Math.pow(10, right)) % 10;
-        if (leftDigit !== rightDigit) {
-            return false;
-        }
-
-        left++;
-        right--;
+    let origina = num
+    let reversed = 0
+    while (num > 0) {
+        let digit = num % 10
+        reversed = reversed * 10 + digit
+        num = Math.floor(num / 10)
     }
-    return true
+    return origina === reversed
 
 }
 
-console.log(isPalindromeNumber(121));   // true
-console.log(isPalindromeNumber(123));   // false
-console.log(isPalindromeNumber(1221));  // true
-console.log(isPalindromeNumber(7));     // true
-console.log(isPalindromeNumber(-121));  // false
-console.log(isPalindromeNumber(10));    // false
+
+
+// console.log(isPalindromeNumber(121));   // true
+// console.log(isPalindromeNumber(123));   // false
+// console.log(isPalindromeNumber(1221));  // true
+// console.log(isPalindromeNumber(7));     // true
+// console.log(isPalindromeNumber(-121));  // false
+// console.log(isPalindromeNumber(10));    // false
+
+
+
+
+// Question 4 – Swap First and Last Elements
+// Two Pointers
+// Problem statement:
+
+// Given an array of integers, swap the first and last elements using Two Pointers.
+
+// Return the modified original array.
+
+// Constraints
+// - Use Two Pointers.
+// - Don't create another array.
+// - Don't use reverse().
+// - Modify the original array.
+// - Target O(1) time complexity.
+// - Target O(1) extra space.
+function swapFirstLast(arr) {
+            if(arr.length<2) return arr
+    let left = 0
+    let right = arr.length - 1
+
+    let temp = arr[left]
+    arr[left] = arr[right]
+    arr[right] = temp
+
+    return arr
+}
+
+console.log(swapFirstLast([10, 20, 30, 40, 50]));
+// [50, 20, 30, 40, 10]
+
+console.log(swapFirstLast([1, 2]));
+// [2, 1]
+
+console.log(swapFirstLast([7]));
+// [7]
+
+console.log(swapFirstLast([]));
+// []
