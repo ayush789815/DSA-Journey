@@ -50,7 +50,7 @@ function isPalindrome(str) {
     while (left <= right) {
         if (str[left] !== str[right]) {
             return false
-        } 
+        }
         left++
         right--
     }
@@ -58,9 +58,51 @@ function isPalindrome(str) {
 
 }
 
-console.log(isPalindrome("madam"));    // true
-console.log(isPalindrome("hello"));    // false
-console.log(isPalindrome("racecar"));  // true
-console.log(isPalindrome("a"));        // true
-console.log(isPalindrome(""));         // true
-console.log(isPalindrome("abba"));     // true
+// console.log(isPalindrome("madam"));    // true
+// console.log(isPalindrome("hello"));    // false
+// console.log(isPalindrome("racecar"));  // true
+// console.log(isPalindrome("a"));        // true
+// console.log(isPalindrome(""));         // true
+// console.log(isPalindrome("abba"));     // true
+
+
+// Question 3  – Check Palindrome Number
+
+
+// Problem statement:
+
+// Given an integer num, check whether it is a palindrome number.
+// A number is a palindrome if it reads the same forward and backward.
+// Constraints
+// - Use Two Pointers.
+// - Don't convert the number into a string.
+// - Don't use reverse().
+// - Don't create another array.
+// - Target O(n) time complexity, where n is the number of digits.
+// - Target O(1) extra space.
+
+function isPalindromeNumber(num) {
+    if (num < 0) return false;
+    if (num === 0) return true;
+    let left = 0
+    let right = Math.floor(Math.log10(num));
+    while (left <= right) {
+        let leftDigit = Math.floor(num / Math.pow(10, left)) % 10
+        let rightDigit = Math.floor(num / Math.pow(10, right)) % 10;
+        if (leftDigit !== rightDigit) {
+            return false;
+        }
+
+        left++;
+        right--;
+    }
+    return true
+
+}
+
+console.log(isPalindromeNumber(121));   // true
+console.log(isPalindromeNumber(123));   // false
+console.log(isPalindromeNumber(1221));  // true
+console.log(isPalindromeNumber(7));     // true
+console.log(isPalindromeNumber(-121));  // false
+console.log(isPalindromeNumber(10));    // false
