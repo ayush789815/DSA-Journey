@@ -122,7 +122,7 @@ function isPalindromeNumber(num) {
 // - Target O(1) time complexity.
 // - Target O(1) extra space.
 function swapFirstLast(arr) {
-            if(arr.length<2) return arr
+    if (arr.length < 2) return arr
     let left = 0
     let right = arr.length - 1
 
@@ -133,14 +133,46 @@ function swapFirstLast(arr) {
     return arr
 }
 
-console.log(swapFirstLast([10, 20, 30, 40, 50]));
-// [50, 20, 30, 40, 10]
+// console.log(swapFirstLast([10, 20, 30, 40, 50]));
+// // [50, 20, 30, 40, 10]
 
-console.log(swapFirstLast([1, 2]));
-// [2, 1]
+// console.log(swapFirstLast([1, 2]));
+// // [2, 1]
 
-console.log(swapFirstLast([7]));
-// [7]
+// console.log(swapFirstLast([7]));
+// // [7]
 
-console.log(swapFirstLast([]));
-// []
+// console.log(swapFirstLast([]));
+// // []
+
+
+
+function printFromBothEnds(arr) {
+    if(arr.length-1 < 0) return []
+    let left = 0;
+    let right = arr.length - 1;
+    let results = []
+    while (left < right) {
+        results.push(arr[left])
+        results.push(arr[right])
+        left++
+        right--
+    }
+if(arr[left]=== arr[right]){
+    results.push(arr[left])
+}
+    // console.log(results)
+
+}
+
+// printFromBothEnds([1, 2, 3, 4, 5]);
+// // 1 5 2 4 3
+
+// printFromBothEnds([10, 20, 30, 40]);
+// // 10 40 20 30
+
+// printFromBothEnds([7]);
+// // 7
+
+// printFromBothEnds([]);
+// // No output
