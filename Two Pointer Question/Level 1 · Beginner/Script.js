@@ -148,7 +148,7 @@ function swapFirstLast(arr) {
 
 
 function printFromBothEnds(arr) {
-    if(arr.length-1 < 0) return []
+    if (arr.length - 1 < 0) return []
     let left = 0;
     let right = arr.length - 1;
     let results = []
@@ -158,9 +158,9 @@ function printFromBothEnds(arr) {
         left++
         right--
     }
-if(arr[left]=== arr[right]){
-    results.push(arr[left])
-}
+    if (arr[left] === arr[right]) {
+        results.push(arr[left])
+    }
     // console.log(results)
 
 }
@@ -193,18 +193,18 @@ if(arr[left]=== arr[right]){
 // - Target O(1) extra space.
 
 function compareArrays(arr1, arr2) {
-   if(arr1.length !== arr2.length) return false
-          let left  = 0
-          let right = 0
-          while(left<arr1.length && right<arr2.length){
-            if(arr1[left] !== arr2[right]){
-                return false
-            }
-            left++
-            right++
-          }
-            return true
+    if (arr1.length !== arr2.length) return false
+    let left = 0
+    let right = 0
+    while (left < arr1.length && right < arr2.length) {
+        if (arr1[left] !== arr2[right]) {
+            return false
         }
+        left++
+        right++
+    }
+    return true
+}
 
 // console.log(compareArrays(
 //     [1, 2, 3, 4],
@@ -237,23 +237,23 @@ function compareArrays(arr1, arr2) {
 
 
 function reverseString(str) {
-            let left = 0 
-            let right = str.length-1
-            let leftResult = ""
-            let rightResult = ""
-            while(left<right){
-                rightResult = rightResult + str[right]
-                leftResult = str[left] + leftResult
-                left++
-                right--
-            }
-            if(left === right){
-                 leftResult  = str[left] + leftResult
-            }
-                  
+    let left = 0
+    let right = str.length - 1
+    let leftResult = ""
+    let rightResult = ""
+    while (left < right) {
+        rightResult = rightResult + str[right]
+        leftResult = str[left] + leftResult
+        left++
+        right--
+    }
+    if (left === right) {
+        leftResult = str[left] + leftResult
+    }
 
-            let results = rightResult + leftResult
-            return results
+
+    let results = rightResult + leftResult
+    return results
 }
 
 // console.log(reverseString("hello"));      // "olleh"
@@ -261,8 +261,8 @@ function reverseString(str) {
 // console.log(reverseString("madam"));      // "madam"
 // console.log(reverseString("a"));          // "a"
 // console.log(reverseString(""));           // ""
-    
-    
+
+
 // Question 8  – Count Matching Pairs
 // Problem statement
 // Given an array of integers, count how many pairs of elements have the same value.
@@ -278,17 +278,17 @@ function reverseString(str) {
 // - Target O(1) extra space.
 
 function countMatchingPairs(arr) {
-    let count  = 0 
-     for(let left = 0; left < arr.length-1; left++){
+    let count = 0
+    for (let left = 0; left < arr.length - 1; left++) {
         let right = left + 1
-        while(right<arr.length){
-            if(arr[left] === arr[right]){
+        while (right < arr.length) {
+            if (arr[left] === arr[right]) {
                 count++
             }
             right++
         }
-     }
-     return count
+    }
+    return count
 
 }
 
@@ -299,34 +299,48 @@ function countMatchingPairs(arr) {
 // console.log(countMatchingPairs([]));              // 0
 
 
-
-
 function findTarget(arr, target) {
-
     let left = 0
     let right = arr.length - 1
-
-    while (left<=right){
-        let mid  = Math.floor((left+right)/2)
-        if(arr[mid]=== target){
+    while (left <= right) {
+        let mid = Math.floor((left + right) / 2)
+        if (arr[mid] === target) {
             return mid
         }
-        if(target>arr[mid]){
-            left = mid +1
+        if (target > arr[mid]) {
+            left = mid + 1
         }
-        else{
-            right = mid -1
+        else {
+            right = mid - 1
         }
-
     }
     return -1
-
-
-
 }
 
-console.log(findTarget([1, 2, 3, 4, 5], 3)); // true
-console.log(findTarget([1, 2, 3, 4, 5], 8)); // false
-console.log(findTarget([2, 4, 6, 8], 2));    // true
-console.log(findTarget([2, 4, 6, 8], 8));    // true
-console.log(findTarget([], 5));               // false
+// console.log(findTarget([1, 2, 3, 4, 5], 3)); // true
+// console.log(findTarget([1, 2, 3, 4, 5], 8)); // false
+// console.log(findTarget([2, 4, 6, 8], 2));    // true
+// console.log(findTarget([2, 4, 6, 8], 8));    // true
+// console.log(findTarget([], 5));               // false
+
+
+function hasPairWithSum(arr, target) {
+    let left = 0
+    let right = arr.length - 1
+    while (left < right) {
+        if (arr[left] + arr[right] === target)   return true
+         if (arr[left] + arr[right] <= target) {
+        left = left + 1
+    } else {
+        right = right - 1
+    }
+          
+    }
+   return  false
+}
+
+console.log(hasPairWithSum([1, 2, 3, 4, 5], 7));  // true
+console.log(hasPairWithSum([1, 2, 3, 4, 5], 10)); // false
+console.log(hasPairWithSum([2, 4, 6, 8], 10));    // true
+console.log(hasPairWithSum([1, 1, 3, 5], 2));     // true
+console.log(hasPairWithSum([], 5));                // false
