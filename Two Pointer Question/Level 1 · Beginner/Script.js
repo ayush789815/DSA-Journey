@@ -292,9 +292,41 @@ function countMatchingPairs(arr) {
 
 }
 
-console.log(countMatchingPairs([1, 2, 3, 2, 1])); // 2
-console.log(countMatchingPairs([5, 5, 5]));       // 3
-console.log(countMatchingPairs([1, 2, 3, 4]));    // 0
-console.log(countMatchingPairs([7, 7]));          // 1
-console.log(countMatchingPairs([]));              // 0
+// console.log(countMatchingPairs([1, 2, 3, 2, 1])); // 2
+// console.log(countMatchingPairs([5, 5, 5]));       // 3
+// console.log(countMatchingPairs([1, 2, 3, 4]));    // 0
+// console.log(countMatchingPairs([7, 7]));          // 1
+// console.log(countMatchingPairs([]));              // 0
 
+
+
+
+function findTarget(arr, target) {
+
+    let left = 0
+    let right = arr.length - 1
+
+    while (left<=right){
+        let mid  = Math.floor((left+right)/2)
+        if(arr[mid]=== target){
+            return mid
+        }
+        if(target>arr[mid]){
+            left = mid +1
+        }
+        else{
+            right = mid -1
+        }
+
+    }
+    return -1
+
+
+
+}
+
+console.log(findTarget([1, 2, 3, 4, 5], 3)); // true
+console.log(findTarget([1, 2, 3, 4, 5], 8)); // false
+console.log(findTarget([2, 4, 6, 8], 2));    // true
+console.log(findTarget([2, 4, 6, 8], 8));    // true
+console.log(findTarget([], 5));               // false
