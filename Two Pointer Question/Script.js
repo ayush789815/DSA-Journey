@@ -176,3 +176,47 @@ if(arr[left]=== arr[right]){
 
 // printFromBothEnds([]);
 // // No output
+
+
+// Question 6  – Compare Two Arrays
+
+// Problem statement
+// Given two arrays of integers, check whether both arrays contain exactly the same elements in the same order.
+
+// Return true if both arrays are identical; otherwise, return false.
+// Constraints
+// - Use Two Pointers.
+// - Don't use JSON.stringify().
+// - Don't use every() or some().
+// - Don't create another array.
+// - Target O(n) time complexity.
+// - Target O(1) extra space.
+
+function compareArrays(arr1, arr2) {
+   if(arr1.length !== arr2.length) return false
+          let left  = 0
+          let right = 0
+          while(left<arr1.length && right<arr2.length){
+            if(arr1[left] !== arr2[right]){
+                return false
+            }
+            left++
+            right++
+          }
+            return true
+        }
+
+// console.log(compareArrays(
+//     [1, 2, 3, 4],
+//     [1, 2, 3, 4]
+// )); // true
+// console.log(compareArrays(
+//     [1, 2, 3],
+//     [1, 3, 2]
+// )); // false
+// console.log(compareArrays(
+//     [10, 20],
+//     [10, 20, 30]
+// )); // false
+// console.log(compareArrays([], [])); // true
+// console.log(compareArrays([5], [5])); // true
