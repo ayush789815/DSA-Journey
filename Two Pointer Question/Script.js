@@ -220,3 +220,46 @@ function compareArrays(arr1, arr2) {
 // )); // false
 // console.log(compareArrays([], [])); // true
 // console.log(compareArrays([5], [5])); // true
+
+// Question 7  – Reverse a String
+
+// Problem statement
+// Given a string str, reverse the string using Two Pointers.
+// Return the reversed string.
+
+// Constraints
+// - Use Two Pointers.
+// - Don't use reverse().
+// - Don't create another array.
+// - Don't use built-in reverse methods.
+// - Target O(n) time complexity.
+// - Target O(n) space complexity for the returned string.
+
+
+function reverseString(str) {
+            let left = 0 
+            let right = str.length-1
+            let leftResult = ""
+            let rightResult = ""
+            while(left<right){
+                rightResult = rightResult + str[right]
+                leftResult = str[left] + leftResult
+                left++
+                right--
+            }
+            if(left === right){
+                 leftResult  = str[left] + leftResult
+            }
+                  
+
+            let results = rightResult + leftResult
+            return results
+}
+
+console.log(reverseString("hello"));      // "olleh"
+console.log(reverseString("javascript")); // "tpircsavaj"
+console.log(reverseString("madam"));      // "madam"
+console.log(reverseString("a"));          // "a"
+console.log(reverseString(""));           // ""
+    
+    
