@@ -256,10 +256,45 @@ function reverseString(str) {
             return results
 }
 
-console.log(reverseString("hello"));      // "olleh"
-console.log(reverseString("javascript")); // "tpircsavaj"
-console.log(reverseString("madam"));      // "madam"
-console.log(reverseString("a"));          // "a"
-console.log(reverseString(""));           // ""
+// console.log(reverseString("hello"));      // "olleh"
+// console.log(reverseString("javascript")); // "tpircsavaj"
+// console.log(reverseString("madam"));      // "madam"
+// console.log(reverseString("a"));          // "a"
+// console.log(reverseString(""));           // ""
     
     
+// Question 8  – Count Matching Pairs
+// Problem statement
+// Given an array of integers, count how many pairs of elements have the same value.
+// A pair consists of two different indices (i, j) where i < j and arr[i] === arr[j].
+// Important: Count every unique index pair, not just every distinct value.
+// Constraints
+// - Use Two Pointers.
+// - Don't use Map or Set.
+// - Don't use filter(), reduce() or forEach().
+// - Don't create another array.
+// - Don't count an element paired with itself.
+// - Target O(n²) time complexity.
+// - Target O(1) extra space.
+
+function countMatchingPairs(arr) {
+    let count  = 0 
+     for(let left = 0; left < arr.length-1; left++){
+        let right = left + 1
+        while(right<arr.length){
+            if(arr[left] === arr[right]){
+                count++
+            }
+            right++
+        }
+     }
+     return count
+
+}
+
+console.log(countMatchingPairs([1, 2, 3, 2, 1])); // 2
+console.log(countMatchingPairs([5, 5, 5]));       // 3
+console.log(countMatchingPairs([1, 2, 3, 4]));    // 0
+console.log(countMatchingPairs([7, 7]));          // 1
+console.log(countMatchingPairs([]));              // 0
+
