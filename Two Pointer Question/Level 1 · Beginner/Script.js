@@ -299,6 +299,22 @@ function countMatchingPairs(arr) {
 // console.log(countMatchingPairs([]));              // 0
 
 
+
+// Question 9 – Find Target in Sorted Array
+
+// Problem statement
+// Given a sorted array of integers and a target value, determine whether the target exists in the array using Two Pointers.
+
+// Return true if the target exists; otherwise, return false.
+
+// Constraints
+// - Use Two Pointers.
+// - Array is sorted in ascending order.
+// - Don't use includes(), indexOf() or find().
+// - Don't create another array.
+// - Target O(n) time complexity.
+// - Target O(1) extra space.
+
 function findTarget(arr, target) {
     let left = 0
     let right = arr.length - 1
@@ -324,23 +340,122 @@ function findTarget(arr, target) {
 // console.log(findTarget([], 5));               // false
 
 
+// Question 10 – Check if Two Elements Sum to Target
+// Given an array of integers and a target value, determine whether any two different elements in the array add up to the target.
+// Constraints:
+// - Use the Two Pointers technique.
+// - Array is sorted in ascending order.
+// - Do not use nested loops.
+// - Do not use Set or Map.
+// - Target time complexity: O(n).
+// - Extra space: O(1).
+
 function hasPairWithSum(arr, target) {
     let left = 0
     let right = arr.length - 1
     while (left < right) {
-        if (arr[left] + arr[right] === target)   return true
-         if (arr[left] + arr[right] <= target) {
-        left = left + 1
-    } else {
-        right = right - 1
+        if (arr[left] + arr[right] === target) return true
+        if (arr[left] + arr[right] <= target) {
+            left = left + 1
+        } else {
+            right = right - 1
+        }
+
     }
-          
-    }
-   return  false
+    return false
 }
 
-console.log(hasPairWithSum([1, 2, 3, 4, 5], 7));  // true
-console.log(hasPairWithSum([1, 2, 3, 4, 5], 10)); // false
-console.log(hasPairWithSum([2, 4, 6, 8], 10));    // true
-console.log(hasPairWithSum([1, 1, 3, 5], 2));     // true
-console.log(hasPairWithSum([], 5));                // false
+// console.log(hasPairWithSum([1, 2, 3, 4, 5], 7));  // true
+// console.log(hasPairWithSum([1, 2, 3, 4, 5], 10)); // false
+// console.log(hasPairWithSum([2, 4, 6, 8], 10));    // true
+// console.log(hasPairWithSum([1, 1, 3, 5], 2));     // true
+// console.log(hasPairWithSum([], 5));                // false
+
+
+// Question 11  – Remove Duplicates from Sorted Array
+// Problem statement:
+// Given a sorted array of integers, remove duplicate elements in-place so that each unique element appears only once.
+// Return the number of unique elements (k).
+// The first k elements of the array should contain the unique values in their original order.
+
+// Constraints
+// - Use the Two Pointers technique.
+// - Array is sorted in ascending order.
+// - Modify the original array (in-place).
+// - Do not create another array.
+// - Do not use Set or filter().
+// - Target time complexity: O(n).
+// - Extra space: O(1).
+
+
+
+function removeDuplicates(arr) {
+    if (arr.length === 0) return 0;
+    let left = 0
+    let right = 1
+    while (right < arr.length) {
+        if (arr[left] != arr[right]) {
+            left++
+            arr[left] = arr[right]
+        }
+        right++
+    }
+    return left + 1
+}
+
+// let arr1 = [1, 1, 2, 2, 3];
+// console.log(removeDuplicates(arr1)); // 3
+// console.log(arr1);                   // [1, 2, 3, _, _]
+
+// let arr2 = [1, 1, 1, 1];
+// console.log(removeDuplicates(arr2)); // 1
+
+// let arr3 = [1, 2, 3, 4];
+// console.log(removeDuplicates(arr3)); // 4
+
+// let arr4 = [];
+// console.log(removeDuplicates(arr4)); // 0
+
+
+// Question 12 – Move Zeros to the End
+// Problem statement:
+// Given an integer array, move all zeros to the end while maintaining the relative order of all non-zero elements.
+// Modify the original array in-place.
+// Constraints
+// - Use Two Pointers.
+// - Modify the original array.
+// - Do not create another array.
+// - Do not use filter(), sort() or splice().
+// - Time complexity: O(n).
+// - Extra space: O(1).
+
+function moveZeroes(arr) {
+    let left  = 0
+    let right  = 0
+    while(right<arr.length){
+          if(arr[right] !=0){
+            let temp = arr[left]
+            arr[left] = arr[right]
+            arr[right] = temp
+            left++
+          }
+          right++
+    }
+    return arr
+}
+
+// let arr1 = [0, 1, 0, 3, 12];
+// moveZeroes(arr1);
+// console.log(arr1); // [1, 3, 12, 0, 0]
+
+// let arr2 = [0, 0, 1];
+// moveZeroes(arr2);
+// console.log(arr2); // [1, 0, 0]
+
+// let arr3 = [1, 2, 3];
+// moveZeroes(arr3);
+// console.log(arr3); // [1, 2, 3]
+
+// let arr4 = [0, 0, 0];
+// moveZeroes(arr4);
+// console.log(arr4); // [0, 0, 0]
