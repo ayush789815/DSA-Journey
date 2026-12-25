@@ -430,16 +430,16 @@ function removeDuplicates(arr) {
 // - Extra space: O(1).
 
 function moveZeroes(arr) {
-    let left  = 0
-    let right  = 0
-    while(right<arr.length){
-          if(arr[right] !=0){
+    let left = 0
+    let right = 0
+    while (right < arr.length) {
+        if (arr[right] != 0) {
             let temp = arr[left]
             arr[left] = arr[right]
             arr[right] = temp
             left++
-          }
-          right++
+        }
+        right++
     }
     return arr
 }
@@ -473,38 +473,75 @@ function moveZeroes(arr) {
 
 function reverseVowels(str) {
     let copyString = str.split("")
-   let vowel = new Set(["a","e","i","o","u","A","E","I","O","U"])
-        let left = 0
-        let right = str.length-1
-         while(left<right){
-            while(left<right){
-                if(!vowel.has(str[left])){
-                    left++
-                }else{
-                    break
-                }
+    let vowel = new Set(["a", "e", "i", "o", "u", "A", "E", "I", "O", "U"])
+    let left = 0
+    let right = str.length - 1
+    while (left < right) {
+        while (left < right) {
+            if (!vowel.has(str[left])) {
+                left++
+            } else {
+                break
             }
-            while(left<right){
-                if(!vowel.has(str[right])){
-                    right--
-                }else{
-                    break
-                }
+        }
+        while (left < right) {
+            if (!vowel.has(str[right])) {
+                right--
+            } else {
+                break
             }
-            if(left<right){
-                let temp = copyString[left]
-                copyString[left] = copyString[right]
-                copyString[right] = temp
-            }
-            left++
-            right--
-         }
-         return copyString.join("")
+        }
+        if (left < right) {
+            let temp = copyString[left]
+            copyString[left] = copyString[right]
+            copyString[right] = temp
+        }
+        left++
+        right--
+    }
+    return copyString.join("")
 
 }
 
-console.log(reverseVowels("hello"));    // "holle"
-console.log(reverseVowels("leetcode")); // "leotcede"
-console.log(reverseVowels("AEIOU"));    // "UOIEA"
-console.log(reverseVowels("rhythm"));   // "rhythm"
-console.log(reverseVowels("aA"));       // "Aa"
+// console.log(reverseVowels("hello"));    // "holle"
+// console.log(reverseVowels("leetcode")); // "leotcede"
+// console.log(reverseVowels("AEIOU"));    // "UOIEA"
+// console.log(reverseVowels("rhythm"));   // "rhythm"
+// console.log(reverseVowels("aA"));       // "Aa"
+
+
+// Question 14 – Valid Palindrome
+// Problem: Given a string, check whether it is a palindrome after:
+// - Converting uppercase letters to lowercase.
+// - Ignoring spaces and punctuation.
+// - Considering only letters and numbers.
+// Constraints:
+// - Use Two Pointers.
+// - Don't use reverse().
+// - Don't create a reversed string.
+// - Target O(n) time complexity.
+// - Aim for O(1) auxiliary space.
+function isValidPalindrome(str) {
+    let left = 0
+    let right = str.length - 1
+    while (left < right) {
+        while (left < right && !/[a-zA-Z0-9]/.test(str[left])) {
+            left++
+        }
+        while (left < right && !/[a-zA-Z0-9]/.test(str[right])) {
+            right-- 
+        }
+        if(str[left].toLowerCase()!==str[right].toLowerCase()){
+            return false
+        }
+        left++
+        right--
+    }
+    return true
+}
+
+// console.log(isValidPalindrome("A man, a plan, a canal: Panama")); // true
+// console.log(isValidPalindrome("race a car"));                      // false
+// console.log(isValidPalindrome(" "));                               // true
+// console.log(isValidPalindrome("No lemon, no melon"));              // true
+// console.log(isValidPalindrome("0P"));                              // false
