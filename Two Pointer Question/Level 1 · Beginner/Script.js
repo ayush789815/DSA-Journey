@@ -459,3 +459,52 @@ function moveZeroes(arr) {
 // let arr4 = [0, 0, 0];
 // moveZeroes(arr4);
 // console.log(arr4); // [0, 0, 0]
+
+//  Question 13  – Reverse Only Vowels of a String
+// Given a string, reverse only its vowels while keeping all consonants in their original positions.
+// Vowels: a, e, i, o, u (both uppercase and lowercase).
+// Constraints
+// - Use Two Pointers (left and right).
+// - Do not use reverse().
+// - Do not use regular expressions.
+// - Preserve consonant positions.
+// - Time complexity: O(n).
+// - Extra space: O(n) is acceptable for the resulting string.
+
+function reverseVowels(str) {
+    let copyString = str.split("")
+   let vowel = new Set(["a","e","i","o","u","A","E","I","O","U"])
+        let left = 0
+        let right = str.length-1
+         while(left<right){
+            while(left<right){
+                if(!vowel.has(str[left])){
+                    left++
+                }else{
+                    break
+                }
+            }
+            while(left<right){
+                if(!vowel.has(str[right])){
+                    right--
+                }else{
+                    break
+                }
+            }
+            if(left<right){
+                let temp = copyString[left]
+                copyString[left] = copyString[right]
+                copyString[right] = temp
+            }
+            left++
+            right--
+         }
+         return copyString.join("")
+
+}
+
+console.log(reverseVowels("hello"));    // "holle"
+console.log(reverseVowels("leetcode")); // "leotcede"
+console.log(reverseVowels("AEIOU"));    // "UOIEA"
+console.log(reverseVowels("rhythm"));   // "rhythm"
+console.log(reverseVowels("aA"));       // "Aa"
